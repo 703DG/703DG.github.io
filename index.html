@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>703霖影像 · 作品集</title>
+<style>
+  :root{
+    --bg:#0e0f13;
+    --bg2:#16181d;
+    --card:#1b1e25;
+    --line:#2a2e37;
+    --text:#e8e9ec;
+    --muted:#9aa0aa;
+    --gold:#d8b26a;
+    --green:#6f9f7f;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  img,video{display:block;max-width:100%;-webkit-user-select:none;user-select:none;pointer-events:auto;}
+
+  /* 顶部导航 */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(14,15,19,.85);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{max-width:1120px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;}
+  .brand{font-weight:700;font-size:17px;letter-spacing:1px;}
+  .brand em{color:var(--gold);font-style:normal;}
+  .nav-links{display:flex;gap:26px;font-size:14px;color:var(--muted);}
+  .nav-links a:hover{color:var(--text);}
+
+  /* 首屏 */
+  .hero{max-width:1120px;margin:0 auto;padding:72px 24px 56px;}
+  .hero h1{font-size:40px;font-weight:800;letter-spacing:2px;line-height:1.25;}
+  .hero h1 span{color:var(--gold);}
+  .hero .sub{margin-top:16px;font-size:17px;color:var(--muted);}
+  .hero .tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;}
+  .hero .tag{padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--text);background:var(--bg2);}
+  .hero .cta{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{display:inline-block;padding:12px 26px;border-radius:10px;font-size:15px;font-weight:600;transition:.2s;}
+  .btn-primary{background:var(--gold);color:#0e0f13;}
+  .btn-primary:hover{filter:brightness(1.08);}
+  .btn-ghost{border:1px solid var(--line);color:var(--text);}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+
+  /* 作品区 */
+  section{max-width:1120px;margin:0 auto;padding:24px;}
+  .sec-title{font-size:24px;font-weight:700;margin:36px 0 4px;letter-spacing:1px;}
+  .sec-title small{font-size:13px;color:var(--muted);font-weight:400;margin-left:10px;}
+  .filters{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 8px;}
+  .filter{padding:8px 18px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--muted);cursor:pointer;background:transparent;transition:.15s;}
+  .filter:hover{color:var(--text);border-color:var(--muted);}
+  .filter.active{background:var(--gold);color:#0e0f13;border-color:var(--gold);font-weight:600;}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:18px;}
+  .card{
+    position:relative;border-radius:14px;overflow:hidden;background:var(--card);
+    border:1px solid var(--line);cursor:pointer;aspect-ratio:4/3;
+    transition:transform .2s, border-color .2s;
+  }
+  .card:hover{transform:translateY(-3px);border-color:var(--gold);}
+  .card .media{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+  .card .media img,.card .media video{width:100%;height:100%;object-fit:cover;pointer-events:none;}
+  .wm{position:absolute;inset:0;pointer-events:none;background-repeat:repeat;background-size:210px 170px;}
+  .card .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;pointer-events:none;}
+  .card .play::before{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px;}
+  .card .meta{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.75));}
+  .card .meta .name{font-size:13px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .card .meta .cat{font-size:11px;color:rgba(255,255,255,.6);margin-top:2px;}
+
+  /* 全图/播放弹窗 */
+  .lightbox{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;padding:40px;}
+  .lightbox.show{display:flex;}
+  .lightbox .box{position:relative;max-width:min(1100px,94vw);max-height:88vh;width:100%;text-align:center;}
+  #lb-content{position:relative;}
+  #lb-content img,#lb-content video{max-width:100%;max-height:82vh;margin:0 auto;border-radius:8px;background:#000;}
+  .lightbox .cap{margin-top:14px;color:#ccc;font-size:14px;}
+  .lightbox .close{position:absolute;top:-42px;right:0;width:38px;height:38px;border-radius:50%;background:#333;color:#fff;font-size:20px;line-height:38px;text-align:center;cursor:pointer;border:none;}
+
+  /* 关于 / 联系 */
+  .about{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .about .inner{max-width:1120px;margin:0 auto;padding:56px 24px;display:grid;grid-template-columns:1fr 1fr;gap:48px;}
+  .about h2{font-size:22px;margin-bottom:16px;}
+  .about p,.about li{color:var(--muted);font-size:15px;}
+  .about ul{list-style:none;margin-top:12px;}
+  .about li{padding:5px 0;}
+  .about li::before{content:"· ";color:var(--gold);}
+  .contact .row{display:flex;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;}
+  .contact .row b{width:90px;color:var(--muted);font-weight:400;flex-shrink:0;}
+  .contact .row span{color:var(--text);}
+
+  footer{max-width:1120px;margin:0 auto;padding:28px 24px;color:var(--muted);font-size:13px;text-align:center;}
+  .watermark-hint{margin-top:10px;font-size:12px;color:var(--muted);opacity:.7;}
+
+  @media(max-width:760px){
+    .hero h1{font-size:30px;}
+    .about .inner{grid-template-columns:1fr;gap:32px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">703霖<em>·影像</em></div>
+    <div class="nav-links">
+      <a href="#works">作品</a>
+      <a href="#about">关于我</a>
+      <a href="#contact">联系我</a>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>用心拍，<span>拍出你想要的画面</span></h1>
+  <p class="sub">退伍军人 · 前空军航空兵 · 摄影师 / 摄像师 / 剪辑师</p>
+  <div class="tags">
+    <span class="tag">摄影 · 战机 / 人像 / 旅拍</span>
+    <span class="tag">摄像 · 演出 / 纪录片 / 宣传片</span>
+    <span class="tag">剪辑 / 调色 / 编导 / 调音</span>
+    <span class="tag">家居改造内容创作</span>
+  </div>
+  <div class="cta">
+    <a class="btn btn-primary" href="#works">看作品</a>
+    <a class="btn btn-ghost" href="#contact">联系我合作</a>
+  </div>
+</div>
+
+<section id="works">
+  <div class="sec-title">作品<span class="tag" style="margin-left:10px"></span></div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+  <p class="watermark-hint" id="empty-hint" style="display:none;">还没有作品 —— 把视频丢进 media/videos、照片丢进 media/photos，双击「更新作品集.bat」就会出现。</p>
+</section>
+
+<div class="about" id="about">
+  <div class="inner">
+    <div>
+      <h2>关于我</h2>
+      <p>16 年空军航空兵，部队融媒体出身，一路拍、一路剪、一路调。会前期，更懂后期。</p>
+      <ul>
+        <li>摄影：航空战机、人像、旅拍</li>
+        <li>摄像：乐队演出、纪录片、宣传片</li>
+        <li>后期：剪辑、调色、编导、调音</li>
+      </ul>
+    </div>
+    <div class="contact" id="contact">
+      <h2>联系我</h2>
+      <div class="row"><b>电话</b><span><a href="tel:17723586878">17723586878</a></span></div>
+      <div class="row"><b>微信</b><span>ranchongyin</span></div>
+      <div class="row"><b>网名</b><span>703霖</span></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 703霖影像 · 本页作品仅供在线浏览，未经授权请勿下载或转载。
+  <div class="watermark-hint">页面已启用防下载 · 作品覆盖水印</div>
+</footer>
+
+<!-- 全图/播放弹窗 -->
+<div class="lightbox" id="lightbox">
+  <div class="box">
+    <button class="close" id="lb-close">×</button>
+    <div id="lb-content"></div>
+    <div class="cap" id="lb-cap"></div>
+  </div>
+</div>
+
+<script src="works.js"></script>
+<script>
+(function(){
+  var works = [];
+  var current = '全部';
+
+  /* ---------- 防下载（防君子） ---------- */
+  document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  document.addEventListener('dragstart', function(e){ e.preventDefault(); });
+  document.addEventListener('keydown', function(e){
+    var k = e.key.toLowerCase();
+    var ctrl = e.ctrlKey || e.metaKey;
+    if (e.key === 'F12') e.preventDefault();                 // 开发者工具
+    if (ctrl && ['u','s','p','i','j','c','a'].indexOf(k) >= 0 && k !== 'c') e.preventDefault(); // 查看源码/保存/打印/F12类
+    if (e.shiftKey && ctrl && ['i','j','c'].indexOf(k) >= 0) e.preventDefault();
+  });
+
+  /* 全图中文字水印铺底（可视化水印层，随媒体叠加） */
+  function watermarkSvg(opacity){
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="160">'
+      + '<text x="10" y="100" fill="rgba(255,255,255,'+opacity+')" font-size="17" font-family="sans-serif" transform="rotate(-28 100 80)">703霖 · 影像</text>'
+      + '</svg>';
+    return 'url("data:image/svg+xml,' + encodeURIComponent(s) + '")';
+  }
+
+  function render(){
+    var grid = document.getElementById('grid');
+    var filters = document.getElementById('filters');
+    var list = current === '全部' ? works : works.filter(function(w){ return w.category === current; });
+
+    // 分类按钮
+    var cats = [];
+    works.forEach(function(w){ if(cats.indexOf(w.category) < 0) cats.push(w.category); });
+    filters.innerHTML = '';
+    var allBtn = document.createElement('button');
+    allBtn.className = 'filter' + (current === '全部' ? ' active' : '');
+    allBtn.textContent = '全部';
+    allBtn.onclick = function(){ setFilter('全部'); };
+    filters.appendChild(allBtn);
+    cats.forEach(function(c){
+      var b = document.createElement('button');
+      b.className = 'filter' + (current === c ? ' active' : '');
+      b.textContent = c;
+      b.onclick = function(){ setFilter(c); };
+      filters.appendChild(b);
+    });
+
+    // 作品卡片
+    document.getElementById('empty-hint').style.display = works.length ? 'none' : 'block';
+    grid.innerHTML = '';
+    list.forEach(function(w){
+      var card = document.createElement('div');
+      card.className = 'card';
+      var cover = document.createElement('div');
+      cover.className = 'media';
+
+      var el;
+      if (w.type === 'photo'){
+        el = document.createElement('img');
+        el.loading = 'lazy';
+        el.src = encodeURI(w.src);
+        el.alt = w.title;
+      } else {
+        var v = document.createElement('video');
+        v.src = encodeURI(w.src);
+        v.preload = 'metadata';
+        v.muted = true;
+        el = v;
+        var play = document.createElement('div');
+        play.className = 'play';
+        cover.appendChild(play);
+      }
+      el.setAttribute('draggable','false');
+      el.style.pointerEvents = 'none';
+      cover.appendChild(el);
+      var wm = document.createElement('div');
+      wm.className = 'wm';
+      wm.style.backgroundImage = watermarkSvg('0.10');
+      cover.appendChild(wm);
+
+      card.appendChild(cover);
+      var meta = document.createElement('div');
+      meta.className = 'meta';
+      meta.innerHTML = '<div class="name"></div><div class="cat"></div>';
+      meta.querySelector('.name').textContent = w.title;
+      meta.querySelector('.cat').textContent = w.category;
+      card.appendChild(meta);
+
+      card.onclick = function(){ openLightbox(w); };
+      grid.appendChild(card);
+    });
+  }
+
+  function setFilter(c){ current = c; render(); }
+
+  /* ---------- 弹窗看大图 / 播放 ---------- */
+  var lightbox = document.getElementById('lightbox');
+  var lbContent = document.getElementById('lb-content');
+  var lbCap = document.getElementById('lb-cap');
+
+  function openLightbox(w){
+    lightbox.classList.add('show');
+    document.body.style.overflow = 'hidden';
+    lbCap.textContent = w.title;
+    if (w.type === 'photo'){
+      var img = document.createElement('img');
+      img.src = encodeURI(w.src);
+      img.onContextMenu = function(){ return false; };
+      lbContent.innerHTML = '';
+      lbContent.appendChild(img);
+    } else {
+      var v = document.createElement('video');
+      v.src = encodeURI(w.src);
+      v.controls = true;
+      v.controlsList = 'nodownload noplaybackrate';
+      v.disablePictureInPicture = true;
+      v.setAttribute('playsinline','');
+      v.onContextMenu = function(){ return false; };
+      v.play().catch(function(){});
+      lbContent.innerHTML = '';
+      lbContent.appendChild(v);
+    }
+    var wm = document.createElement('div');
+    wm.className = 'wm';
+    wm.style.backgroundImage = watermarkSvg('0.12');
+    lbContent.appendChild(wm);
+  }
+  function closeLightbox(){
+    lightbox.classList.remove('show');
+    document.body.style.overflow = '';
+    lbContent.innerHTML = '';
+  }
+  document.getElementById('lb-close').onclick = closeLightbox;
+  lightbox.onclick = function(e){ if (e.target === lightbox) closeLightbox(); };
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLightbox(); });
+
+  /* ---------- 载入数据 ---------- */
+  var data = window.__WORKS__ || {works: []};
+  works = data.works || [];
+  render();
+})();
+</script>
+</body>
+</html>
